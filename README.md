@@ -69,7 +69,7 @@
 
 ## جرّب على بيانات تجريبية
 
-- [تقرير جاهز من البيانات التجريبية](demo/demo-report.html) — نزّله وافتحه في المتصفح.
+- [تقرير جاهز من البيانات التجريبية](https://markkirollos.github.io/social-performance-reviewer/demo-report.html) — يفتح على طول في المتصفح، وفيه كمان نسخة في `demo/demo-report.html`.
 - [ملف إنستجرام تجريبي](demo/sample-instagram.csv) · [ملف فيسبوك](demo/sample-facebook.json) · [ملف تيك توك](demo/sample-tiktok.csv)
 - جوه الأداة نفسها فيه زرار **"جرّب على بيانات تجريبية"** بيشتغل من غير أي ملف.
 
