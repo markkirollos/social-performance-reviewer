@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجع أداء السوشيال ميديا · Social Performance Reviewer</title>
+<style>
+:root{
+  --ink:#141821; --muted:#5b6472; --line:#e3e7ee; --bg:#f6f7fb; --card:#ffffff;
+  --brand:#1f6feb; --brand-soft:#e8f0ff; --good:#12805c; --good-soft:#e4f5ee;
+  --warn:#a4551a; --warn-soft:#fdf0e3; --bad:#b42318; --bad-soft:#fdecea;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.65; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+html[dir="ltr"] body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:8px 0 20px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1f6feb,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;flex:0 0 auto}
+h1{font-size:24px;margin:0;letter-spacing:-.2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.langbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.langbtn:hover{border-color:#c9d1de}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.drop{
+  border:2px dashed #c8d2e2;border-radius:var(--radius);background:#fbfcff;padding:38px 22px;text-align:center;cursor:pointer;transition:.15s;
+}
+.drop.hot{border-color:var(--brand);background:var(--brand-soft)}
+.drop h2{margin:0 0 6px;font-size:19px}
+.drop p{margin:0;color:var(--muted);font-size:14px}
+.drop .formats{margin-top:10px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 220px}
+.field label{font-size:13px;color:var(--muted)}
+input[type=number],input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,button:focus-visible{outline:2px solid #9cc0ff;outline-offset:1px}
+.btn{font:inherit;border-radius:10px;padding:11px 18px;border:1px solid transparent;cursor:pointer;background:var(--brand);color:#fff;font-weight:600}
+.btn:hover{filter:brightness(.96)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn.small{padding:8px 13px;font-size:14px}
+.hint{color:var(--muted);font-size:13px;margin-top:12px}
+.err{background:var(--bad-soft);color:var(--bad);border:1px solid #f6c9c4;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px;display:none}
+.err.on{display:block}
+section.report{margin-top:26px}
+.sec{margin-bottom:22px}
+.sec h3{font-size:17px;margin:0 0 4px}
+.sec .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:12.5px;color:var(--muted)}
+.kpi .v{font-size:23px;font-weight:700;margin-top:2px;letter-spacing:-.3px}
+.kpi .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:96px 1fr 74px;align-items:center;gap:12px;font-size:14px}
+.bar .lbl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{background:#eef1f7;border-radius:7px;height:16px;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:var(--brand)}
+.fill.best{background:var(--good)}
+.fill.worst{background:#d05a4e}
+.bar .val{text-align:end;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mixcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.mixcard .t{font-weight:600;font-size:15px}
+.mixcard .n{color:var(--muted);font-size:13px;margin-top:2px}
+.mixcard .e{font-size:19px;font-weight:700;margin-top:8px}
+.mixcard .e span{font-size:12.5px;font-weight:400;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600;background:#fafbfe;position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:520px;background:#fff}
+.cap{max-width:420px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#eef1f7;color:#3b4554;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.recs{display:grid;gap:12px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.rec .i{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.rec h4{margin:0 0 3px;font-size:15px}
+.rec p{margin:0;font-size:14px;color:#39424f}
+.notes{font-size:13.5px;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-inline-start:20px}
+.notes li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.foot{margin-top:30px;color:var(--muted);font-size:12.5px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{
+  body{background:#fff;font-size:12px}
+  .no-print{display:none !important}
+  .card,.kpi,.mixcard,.rec{box-shadow:none}
+  .tblwrap{max-height:none;overflow:visible;border:none}
+  th{position:static}
+  .sec{break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top no-print">
+    <div class="brand">
+      <div class="logo">SP</div>
+      <div>
+        <h1 id="appTitle">مراجع أداء السوشيال ميديا</h1>
+        <p class="sub" id="appSub">من ملف منشورات واحد إلى تقرير واضح: أرقام، أفضل أوقات، وتوصيات.</p>
+      </div>
+    </div>
+    <button class="langbtn" id="langBtn" type="button">English</button>
+  </header>
+
+  <div class="card" id="loader">
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <h2 id="dropTitle">اسحب ملف المنشورات هنا</h2>
+      <p id="dropSub">أو دوس في أي مكان في المربع ده لاختيار الملف من جهازك</p>
+      <div class="formats" id="dropFormats">CSV أو JSON — من فيسبوك أو إنستجرام أو تيك توك</div>
+    </div>
+    <input type="file" id="file" accept=".csv,.json,text/csv,application/json" class="sr">
+
+    <div class="row">
+      <div class="field">
+        <label for="followers" id="folLabel">عدد المتابعين (لو الملف مش فيه وصول أو ظهور)</label>
+        <input type="number" id="followers" min="0" step="1" placeholder="12000">
+      </div>
+      <button class="btn ghost" id="demoBtn" type="button">جرّب على بيانات تجريبية</button>
+    </div>
+    <div class="err" id="err"></div>
+    <p class="hint" id="hint">مفيش رفع لأي حاجة على النت: كل الحساب بيحصل على جهازك، والملف مش بيتسيب ولا بيتبعت لحد.</p>
+  </div>
+
+  <section class="report" id="report" hidden></section>
+  <div class="foot no-print" id="foot">أداة مفتوحة المصدر · رخصة MIT</div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- i18n ---------------- */
+const I18N = {
+  ar: {
+    appTitle: "مراجع أداء السوشيال ميديا",
+    appSub: "من ملف منشورات واحد إلى تقرير واضح: أرقام، أفضل أوقات، وتوصيات.",
+    langBtn: "English",
+    dropTitle: "اسحب ملف المنشورات هنا",
+    dropSub: "أو دوس في أي مكان في المربع ده لاختيار الملف من جهازك",
+    dropFormats: "CSV أو JSON — من فيسبوك أو إنستجرام أو تيك توك",
+    folLabel: "عدد المتابعين (لو الملف مش فيه وصول أو ظهور)",
+    demoBtn: "جرّب على بيانات تجريبية",
+    hint: "مفيش رفع لأي حاجة على النت: كل الحساب بيحصل على جهازك، والملف مش بيتسيب ولا بيتبعت لحد.",
+    foot: "أداة مفتوحة المصدر · رخصة MIT",
+    errNoFile: "الملف فاضي أو مش مقروء. جرّب تصدّره تاني بصيغة CSV.",
+    errParse: "مش عارف أقرا الملف. لازم يكون CSV أو JSON فيه صفوف منشورات.",
+    errNoRows: "ملقيتش منشورات في الملف. اتأكد إن الصفوف فيها تاريخ أو أرقام تفاعل.",
+    errNoMetrics: "ملقيتش أعمدة تفاعل (لايكات أو كومنتات أو شير). اتأكد من التصدير.",
+    generated: "التقرير اتعمل في",
+    source: "الملف",
+    range: "الفترة",
+    weeks: "أسابيع",
+    kpiPosts: "عدد المنشورات",
+    kpiAvg: "متوسط معدل التفاعل",
+    kpiEng: "إجمالي التفاعل",
+    kpiReach: "متوسط الوصول للمنشور",
+    kpiBestDay: "أفضل يوم",
+    kpiBestTime: "أفضل وقت",
+    basisReach: "معدل التفاعل محسوب على الوصول",
+    basisImpressions: "معدل التفاعل محسوب على الظهور",
+    basisFollowers: "معدل التفاعل محسوب على عدد المتابعين",
+    basisViews: "معدل التفاعل محسوب على المشاهدات",
+    secTimesNone: "الملف ده مفيهوش أوقات نشر (تاريخ بس)، فمفيش تحليل للأوقات. لو عايز نصيحة وقت، صدّر الملف بالوقت كمان.",
+    noteDates: "قراءة التواريخ",
+    noteTimed: "منشورات فيها وقت نشر",
+    noteDenoms: "الأساس المستخدم لكل منشور",
+    secSummary: "الملخص",
+    secSummaryLead: "أرقام سريعة من الملف كله.",
+    secPerPost: "معدل التفاعل لكل منشور",
+    secPerPostLead: "مرتب من الأعلى للأقل. دوس على عنوان المنشور لو عايز تفتحه.",
+    secDays: "أفضل أيام النشر",
+    secDaysLead: "متوسط معدل التفاعل لكل يوم في الأسبوع.",
+    secTimes: "أفضل أوقات النشر",
+    secTimesLead: "متوسط معدل التفاعل حسب وقت النشر (٣ ساعات لكل خانة).",
+    secMix: "ميكس المحتوى",
+    secMixLead: "كل نوع محتوى لوحده: عدد المنشورات ومتوسط التفاعل.",
+    secTop: "أقوى ٥ منشورات",
+    secBottom: "أضعف ٥ منشورات",
+    secRecs: "التوصيات",
+    secRecsLead: "مبنية على أرقام الملف ده. اعتبرها فرضيات تجربها، مش معايير ثابتة للسوق.",
+    secNotes: "ملاحظات على البيانات",
+    thDate: "التاريخ", thTime: "الوقت", thType: "النوع", thPost: "المنشور",
+    thReach: "الوصول", thLikes: "لايكات", thComments: "كومنتات", thShares: "شير",
+    thSaves: "سيف", thER: "معدل التفاعل", thEng: "تفاعل",
+    btnDownload: "حمّل التقرير كملف HTML",
+    btnPrint: "اطبع أو احفظ PDF",
+    btnReset: "ابدأ من جديد",
+    noCaption: "(من غير نص)",
+    noteDetected: "الأعمدة اللي اتقرأت",
+    noteSkipped: "صفوف اتخطّت",
+    noteBasis: "طريقة حساب معدل التفاعل",
+    noteAssumption: "ملاحظة",
+    skippedNone: "مفيش",
+    unknown: "غير معروف",
+    perPost: "منشور",
+    avgShort: "متوسط",
+    postCount: "منشورات"
+  },
+  en: {
+    appTitle: "Social Performance Reviewer",
+    appSub: "One post export in, one clear report out: numbers, best times, and recommendations.",
+    langBtn: "العربية",
+    dropTitle: "Drop your post export here",
+    dropSub: "Or click anywhere in this box to pick the file from your computer",
+    dropFormats: "CSV or JSON - from Facebook, Instagram or TikTok",
+    folLabel: "Follower count (only needed if the file has no reach or impressions)",
+    demoBtn: "Try it with sample data",
+    hint: "Nothing is uploaded: every calculation runs on your computer, and the file is never stored or sent anywhere.",
+    foot: "Open source tool - MIT license",
+    errNoFile: "That file is empty or unreadable. Try exporting it again as CSV.",
+    errParse: "I could not read that file. It should be a CSV or JSON file with post rows.",
+    errNoRows: "No posts found in the file. Check that rows include a date or engagement numbers.",
+    errNoMetrics: "No engagement columns found (likes, comments or shares). Check the export.",
+    generated: "Report generated",
+    source: "File",
+    range: "Period",
+    weeks: "weeks",
+    kpiPosts: "Posts",
+    kpiAvg: "Average engagement rate",
+    kpiEng: "Total engagement",
+    kpiReach: "Average reach per post",
+    kpiBestDay: "Best day",
+    kpiBestTime: "Best time",
+    basisReach: "Engagement rate is calculated on reach",
+    basisImpressions: "Engagement rate is calculated on impressions",
+    basisFollowers: "Engagement rate is calculated on follower count",
+    basisViews: "Engagement rate is calculated on views",
+    secTimesNone: "This file has no posting times (dates only), so there is no time analysis. Export with timestamps if you want time advice.",
+    noteDates: "Date reading",
+    noteTimed: "posts with a posting time",
+    noteDenoms: "Basis used per post",
+    secSummary: "Summary",
+    secSummaryLead: "Quick numbers from the whole file.",
+    secPerPost: "Engagement rate per post",
+    secPerPostLead: "Sorted high to low. Click a post title to open it.",
+    secDays: "Best posting days",
+    secDaysLead: "Average engagement rate for each weekday.",
+    secTimes: "Best posting times",
+    secTimesLead: "Average engagement rate by posting time (3-hour buckets).",
+    secMix: "Content mix",
+    secMixLead: "Each content type on its own: number of posts and average engagement.",
+    secTop: "Top 5 posts",
+    secBottom: "Bottom 5 posts",
+    secRecs: "Recommendations",
+    secRecsLead: "Built from this file's numbers. Treat them as things to test, not fixed market benchmarks.",
+    secNotes: "Data notes",
+    thDate: "Date", thTime: "Time", thType: "Type", thPost: "Post",
+    thReach: "Reach", thLikes: "Likes", thComments: "Comments", thShares: "Shares",
+    thSaves: "Saves", thER: "Engagement rate", thEng: "Engagement",
+    btnDownload: "Download report as HTML",
+    btnPrint: "Print or save as PDF",
+    btnReset: "Start over",
+    noCaption: "(no text)",
+    noteDetected: "Columns read",
+    noteSkipped: "Rows skipped",
+    noteBasis: "How the engagement rate is calculated",
+    noteAssumption: "Note",
+    skippedNone: "none",
+    unknown: "unknown",
+    perPost: "posts",
+    avgShort: "avg",
+    postCount: "posts"
+  }
+};
+
+/* ---------------- helpers ---------------- */
+let LANG = "ar";
+const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+const L = obj => (obj && (obj[LANG] || obj.en)) || "";
+const num0 = n => (n === null || n === undefined || isNaN(n)) ? "-" : Math.round(n).toLocaleString("en-US");
+const pct = n => (n === null || n === undefined || isNaN(n)) ? "-" : (n < 10 ? n.toFixed(2) : n.toFixed(1)) + "%";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const DAYS = {
+  ar: ["السبت", "الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة"],
+  en: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+};
+const DAY_ORDER = [6, 0, 1, 2, 3, 4, 5]; // Saturday first (Egypt)
+
+/* ---------------- parsing ---------------- */
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], field = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false;
+      } else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else if (c === "\r") { /* skip */ }
+    else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  if (!rows.length) return [];
+  const head = rows[0].map(h => String(h).trim());
+  const out = [];
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i].every(v => String(v).trim() === "")) continue;
+    const o = {};
+    head.forEach((h, j) => { o[h] = rows[i][j] !== undefined ? rows[i][j] : ""; });
+    out.push(o);
+  }
+  return out;
+}
+
+function parseJSONText(text) {
+  const data = JSON.parse(text);
+  if (Array.isArray(data)) return data;
+  for (const k of ["data", "posts", "media", "items", "edges", "results"]) {
+    if (Array.isArray(data[k])) return data[k];
+    if (data[k] && Array.isArray(data[k].data)) return data[k].data;
+  }
+  // Facebook/Instagram graph style: {data:[{...}]} handled above; object of objects:
+  const vals = Object.values(data || {});
+  if (vals.length && vals.every(v => v && typeof v === "object" && !Array.isArray(v))) return vals;
+  throw new Error("unknown shape");
+}
+
+const key = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const ALIASES = {
+  date: ["date", "postdate", "created", "createdtime", "timestamp", "publishtime", "publishedat", "datetime", "uploaddate", "postcreated", "time", "scheduledpublishdate", "creationtime"],
+  caption: ["caption", "message", "text", "posttext", "description", "title", "content", "videotitle", "post", "name"],
+  type: ["type", "mediatype", "posttype", "format", "contenttype", "media", "assettype"],
+  likes: ["likes", "likecount", "likescount", "reactions", "reactioncount", "numlikes", "diggcount", "totallikes"],
+  comments: ["comments", "commentcount", "commentscount", "numcomments", "totalcomments"],
+  shares: ["shares", "sharecount", "sharescount", "numshares", "reshares", "totalshares"],
+  saves: ["saves", "saved", "savecount", "numssaves", "numsaves", "savescount"],
+  reach: ["reach", "accountsreached", "totalreach", "reachcount", "uniquereach"],
+  impressions: ["impressions", "impressioncount", "impr", "totalimpressions"],
+  views: ["views", "videoviews", "playcount", "viewcount", "plays", "totalviews"],
+  followers: ["followers", "followercount", "followersatpost", "totalfollowers"],
+  link: ["permalink", "url", "link", "posturl", "postlink", "shortcode", "href"]
+};
+
+function buildMap(rows) {
+  const keys = Object.keys(rows[0] || {});
+  const map = {};
+  for (const f of Object.keys(ALIASES)) {
+    const found = keys.find(k => ALIASES[f].includes(key(k)));
+    if (found) map[f] = found;
+  }
+  return map;
+}
+
+function toNum(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  let s = String(v).trim();
+  if (!s) return null;
+  s = s.replace(/[\s,٬]/g, "");
+  const m = s.match(/^(-?\d+(?:\.\d+)?)\s*([kKmM]|ألف|الف|مليون)?/);
+  if (!m) return null;
+  let n = parseFloat(m[1]);
+  const suf = (m[2] || "").toLowerCase();
+  if (suf === "k" || suf === "ألف" || suf === "الف") n *= 1e3;
+  if (suf === "m" || suf === "مليون") n *= 1e6;
+  return isFinite(n) ? n : null;
+}
+
+function parseWhen(v, order) {
+  if (v === null || v === undefined) return null;
+  const raw = String(v).trim();
+  if (!raw) return null;
+  if (/^\d{10}$/.test(raw) || /^\d{13}$/.test(raw)) {
+    const n = Number(raw);
+    const d = new Date(raw.length === 13 ? n : n * 1000);
+    if (!isNaN(d.getTime())) return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), min: d.getMinutes(), hasTime: true };
+  }
+  let m = raw.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/);
+  if (m) return { y: +m[1], m: +m[2], d: +m[3], h: m[4] ? +m[4] : 0, min: m[5] ? +m[5] : 0, hasTime: !!m[4] };
+  m = raw.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})(?:[T ](\d{1,2}):(\d{2})\s*([AaPp][Mm])?)?/);
+  if (m) {
+    const a = +m[1], b = +m[2];
+    let day, mon;
+    if (a > 12 && b <= 12) { day = a; mon = b; }
+    else if (b > 12 && a <= 12) { day = b; mon = a; }
+    else if (order === "mdy") { mon = a; day = b; }
+    else { day = a; mon = b; }
+    let hh = m[4] ? +m[4] : 0;
+    if (m[6]) { const pm = /p/i.test(m[6]); if (pm && hh < 12) hh += 12; if (!pm && hh === 12) hh = 0; }
+    return { y: +m[3], m: mon, d: day, h: hh, min: m[5] ? +m[5] : 0, hasTime: !!m[4] };
+  }
+  const d = new Date(raw);
+  if (!isNaN(d.getTime())) return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), min: d.getMinutes(), hasTime: /\d:\d/.test(raw) };
+  return null;
+}
+
+function detectDateOrder(rows, map) {
+  if (!map.date) return "dmy";
+  let dmy = 0, mdy = 0;
+  for (const r of rows.slice(0, 300)) {
+    const m = String(r[map.date] || "").trim().match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+    if (!m) continue;
+    const a = +m[1], b = +m[2];
+    if (a > 12 && b <= 12) dmy++;
+    else if (b > 12 && a <= 12) mdy++;
+  }
+  return mdy > dmy ? "mdy" : "dmy";
+}
+
+function canonType(v) {
+  const s = key(v);
+  if (!s) return "";
+  if (/reel|short|tiktok/.test(s)) return "reel";
+  if (/carousel|sidecar|album|swipe/.test(s)) return "carousel";
+  if (/video|film|clip|igtv/.test(s)) return "video";
+  if (/image|photo|picture|static/.test(s)) return "photo";
+  if (/story/.test(s)) return "story";
+  if (/text|status/.test(s)) return "text";
+  return s;
+}
+const TYPE_LABEL = {
+  reel: { ar: "ريلز / فيديو قصير", en: "Reels / short video" },
+  video: { ar: "فيديو", en: "Video" },
+  photo: { ar: "صورة", en: "Photo" },
+  carousel: { ar: "كاروسيل", en: "Carousel" },
+  story: { ar: "ستوري", en: "Story" },
+  text: { ar: "نص", en: "Text" },
+  unknown: { ar: "غير محدد", en: "Unspecified" }
+};
+const typeLabel = k => (TYPE_LABEL[k] || { ar: k, en: k })[LANG];
+
+/* ---------------- normalize ---------------- */
+function normalize(rows, followersInput) {
+  const map = buildMap(rows);
+  if (!map.likes && !map.comments && !map.shares && !map.saves) return { error: "metrics", map };
+  const order = detectDateOrder(rows, map);
+  const posts = [];
+  let skipped = 0;
+  const fileFollowers = map.followers ? rows.map(r => toNum(r[map.followers])).find(n => n > 0) : null;
+  const followers = followersInput > 0 ? followersInput : fileFollowers;
+
+  for (const r of rows) {
+    const when = map.date ? parseWhen(r[map.date], order) : null;
+    const likes = map.likes ? toNum(r[map.likes]) || 0 : 0;
+    const comments = map.comments ? toNum(r[map.comments]) || 0 : 0;
+    const shares = map.shares ? toNum(r[map.shares]) || 0 : 0;
+    const saves = map.saves ? toNum(r[map.saves]) || 0 : 0;
+    const reach = map.reach ? toNum(r[map.reach]) : null;
+    const impressions = map.impressions ? toNum(r[map.impressions]) : null;
+    const views = map.views ? toNum(r[map.views]) : null;
+    const engagement = likes + comments + shares + saves;
+    if (!when && engagement === 0) { skipped++; continue; }
+    const d = when ? new Date(when.y, when.m - 1, when.d) : null;
+    posts.push({
+      when, date: d,
+      weekday: d ? d.getDay() : null,
+      hour: when && when.hasTime ? when.h : null,
+      hasTime: !!(when && when.hasTime),
+      caption: map.caption ? String(r[map.caption] || "") : "",
+      type: map.type ? canonType(r[map.type]) : "unknown",
+      likes, comments, shares, saves, engagement,
+      reach: reach && reach > 0 ? reach : null,
+      impressions: impressions && impressions > 0 ? impressions : null,
+      views: views && views > 0 ? views : null,
+      link: map.link ? String(r[map.link] || "") : ""
+    });
+  }
+  return { posts, skipped, map, followers, dateOrder: order };
+}
+
+/* ---------------- analysis ---------------- */
+function analyze(postsIn, followers) {
+  const n = postsIn.length || 1;
+  const cov = {
+    reach: postsIn.filter(p => p.reach).length,
+    impressions: postsIn.filter(p => p.impressions).length,
+    views: postsIn.filter(p => p.views).length
+  };
+  const order = ["reach", "impressions", "views"];
+  let basis = "none";
+  for (const k of order) { if (cov[k] / n >= 0.6) { basis = k; break; } }
+  if (basis === "none") {
+    const best = order.slice().sort((a, b) => cov[b] - cov[a])[0];
+    if (cov[best] > 0) basis = best; else if (followers) basis = "followers";
+  }
+
+  const posts = postsIn.map(p => {
+    let denom = basis === "followers" ? followers : (p[basis] || null);
+    let used = basis;
+    if (!denom) { for (const k of order) { if (p[k]) { denom = p[k]; used = k; break; } } }
+    if (!denom && followers) { denom = followers; used = "followers"; }
+    const er = denom && denom > 0 ? (p.engagement / denom) * 100 : null;
+    return Object.assign({}, p, { denom: denom || null, denomBy: used, er });
+  });
+  const rated = posts.filter(p => p.er !== null);
+  const ers = rated.map(p => p.er).sort((a, b) => a - b);
+  const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+  const median = arr => !arr.length ? null : (arr.length % 2 ? arr[(arr.length - 1) / 2] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2);
+  const avgER = mean(ers);
+  const totals = posts.reduce((a, p) => ({
+    likes: a.likes + p.likes, comments: a.comments + p.comments, shares: a.shares + p.shares,
+    saves: a.saves + p.saves, engagement: a.engagement + p.engagement,
+    reach: a.reach + (p.reach || 0), impressions: a.impressions + (p.impressions || 0), views: a.views + (p.views || 0)
+  }), { likes: 0, comments: 0, shares: 0, saves: 0, engagement: 0, reach: 0, impressions: 0, views: 0 });
+
+  const dates = posts.filter(p => p.date).map(p => p.date.getTime());
+  const from = dates.length ? new Date(Math.min.apply(null, dates)) : null;
+  const to = dates.length ? new Date(Math.max.apply(null, dates)) : null;
+  const weeks = from && to ? Math.max(1, Math.round((to - from) / (7 * 864e5)) + 1) : 1;
+
+  const group = (fn, list) => {
+    const g = {};
+    for (const p of (list || rated)) {
+      const k = fn(p);
+      if (k === null || k === undefined) continue;
+      (g[k] = g[k] || []).push(p.er);
+    }
+    return g;
+  };
+  const wd = group(p => p.weekday);
+  const byWeekday = DAY_ORDER.map(d => ({
+    day: d, label: DAYS[LANG][DAY_ORDER.indexOf(d)],
+    posts: (wd[d] || []).length, avg: mean(wd[d] || [])
+  }));
+  const timed = rated.filter(p => p.hasTime && p.hour !== null);
+  const hb = group(p => Math.floor(p.hour / 3) * 3, timed);
+  const byHour = Object.keys(hb).map(h => ({
+    hour: +h, label: `${String(+h).padStart(2, "0")}:00-${String(+h + 3).padStart(2, "0")}:00`,
+    posts: hb[h].length, avg: mean(hb[h])
+  })).sort((a, b) => (b.avg || 0) - (a.avg || 0));
+  const tb = group(p => p.type || "unknown");
+  const byType = Object.keys(tb).map(k => ({
+    type: k, label: typeLabel(k), posts: tb[k].length, avg: mean(tb[k]),
+    share: rated.length ? (tb[k].length / rated.length) * 100 : 0
+  })).sort((a, b) => (b.avg || 0) - (a.avg || 0));
+
+  const sorted = rated.slice().sort((a, b) => b.er - a.er);
+  const top = sorted.slice(0, 5);
+  const bottom = sorted.slice(-5).reverse();
+  const bestDay = byWeekday.filter(d => d.posts >= 1 && d.avg !== null).sort((a, b) => b.avg - a.avg)[0] || null;
+  const bestTime = byHour.filter(h => h.posts >= 1)[0] || null;
+  const engTotal = totals.engagement || 1;
+  const basisCounts = { reach: 0, impressions: 0, views: 0, followers: 0 };
+  posts.forEach(p => { if (p.denomBy) basisCounts[p.denomBy] = (basisCounts[p.denomBy] || 0) + 1; });
+
+  return {
+    posts, rated, basis, avgER, medianER: median(ers), totals, from, to, weeks,
+    perWeek: posts.length / weeks, byWeekday, byHour, byType, top, bottom, bestDay, bestTime,
+    timedCount: timed.length, basisCounts, ratedCount: rated.length,
+    mix: {
+      likes: (totals.likes / engTotal) * 100, comments: (totals.comments / engTotal) * 100,
+      shares: (totals.shares / engTotal) * 100, saves: (totals.saves / engTotal) * 100
+    },
+    avgReach: posts.filter(p => p.reach).length ? mean(posts.filter(p => p.reach).map(p => p.reach)) : null
+  };
+}
+
+/* ---------------- recommendations ---------------- */
+function buildRecs(a, followers) {
+  const r = [];
+  const avg = a.avgER;
+  const best = a.bestDay, worst = a.byWeekday.filter(d => d.posts >= 2 && d.avg !== null).sort((x, y) => x.avg - y.avg)[0];
+  const bestT = a.byHour.filter(h => h.posts >= 2)[0];
+  const strongType = a.byType.filter(x => x.posts >= 2)[0];
+  const weakType = a.byType.filter(x => x.posts >= 2).slice(-1)[0];
+
+  if (a.basis === "reach" && followers && a.avgReach && a.avgReach / followers < 0.35) {
+    r.push({
+      title: { ar: "الوصول أقل بكتير من عدد المتابعين", en: "Reach is far below your follower count" },
+      body: {
+        ar: `متوسط وصول المنشور ${num0(a.avgReach)} من ${num0(followers)} متابع (${pct(a.avgReach / followers * 100)}). يعني أغلب متابعينك مش شايفين المحتوى. جرّب أول ٣ ثواني أقوى، وكوفر أوضح، وسؤال في أول سطر.`,
+        en: `Average reach per post is ${num0(a.avgReach)} out of ${num0(followers)} followers (${pct(a.avgReach / followers * 100)}). Most of your audience is not seeing the posts. Try a stronger first three seconds, a clearer cover, and a question in the first line.`
+      }
+    });
+  }
+  if (best && best.posts >= 2 && avg && best.avg > avg * 1.1) {
+    const diff = Math.round((best.avg / avg - 1) * 100);
+    r.push({
+      title: { ar: `انشر أكتر يوم ${best.label}`, en: `Post more on ${best.label}` },
+      body: {
+        ar: `منشورات ${best.label} جابت متوسط ${pct(best.avg)} مقابل ${pct(avg)} للمتوسط العام، يعني أعلى بـ ${diff}%. خلّي ${best.label} يوم أساسي في الجدول.`,
+        en: `${best.label} posts average ${pct(best.avg)} against ${pct(avg)} overall, which is ${diff}% higher. Make ${best.label} a fixed day in your calendar.`
+      }
+    });
+  }
+  if (bestT && avg && bestT.avg > avg * 1.05) {
+    r.push({
+      title: { ar: `أفضل وقت للنشر: ${bestT.label}`, en: `Best posting window: ${bestT.label}` },
+      body: {
+        ar: `المنشورات اللي نزلت بين ${bestT.label} جابت ${pct(bestT.avg)} في المتوسط من ${bestT.posts} منشور. جرّب تحجز الخانة دي للمنشور الأهم في الأسبوع.`,
+        en: `Posts published between ${bestT.label} average ${pct(bestT.avg)} across ${bestT.posts} posts. Reserve that window for your most important post of the week.`
+      }
+    });
+  }
+  if (strongType && weakType && strongType.type !== weakType.type && strongType.avg > weakType.avg * 1.25) {
+    const diff = Math.round((strongType.avg / weakType.avg - 1) * 100);
+    r.push({
+      title: { ar: `خلّي ${strongType.label} هو الأساس`, en: `Make ${strongType.label} the default` },
+      body: {
+        ar: `${strongType.label} بجيب ${pct(strongType.avg)} في المتوسط من ${strongType.posts} منشور، و${weakType.label} ${pct(weakType.avg)} من ${weakType.posts} — فرق ${diff}%. وزّع وقت الإنتاج على النوع الأقوى.`,
+        en: `${strongType.label} averages ${pct(strongType.avg)} across ${strongType.posts} posts, while ${weakType.label} averages ${pct(weakType.avg)} across ${weakType.posts}, a ${diff}% gap. Shift production time to the stronger format.`
+      }
+    });
+  }
+  if (a.mix.comments < 6) {
+    r.push({
+      title: { ar: "الكومنتات هي أضعف جزء في التفاعل", en: "Comments are your weakest signal" },
+      body: {
+        ar: `الكومنتات ${pct(a.mix.comments)} بس من إجمالي التفاعل. حط سؤال واحد واضح في آخر كل منشور، وردّ على أول ٥ كومنتات في أول ساعة — وده بيبني محادثة حقيقية حوالين المحتوى.`,
+        en: `Comments are only ${pct(a.mix.comments)} of total engagement. End each post with one clear question and reply to the first five comments within the hour; that starts a real conversation around the post.`
+      }
+    });
+  }
+  if (a.mix.saves >= 7) {
+    r.push({
+      title: { ar: "محتواك بيتحفظ — استغل ده", en: "People are saving your content" },
+      body: {
+        ar: `السيف ${pct(a.mix.saves)} من التفاعل، وده معناه إن الناس بترجع للمحتوى ده وقت الحاجة. حوّل الأفكار اللي بتتحفظ لسلسلة كاروسيلات أو فيديو شرح خطوة بخطوة.`,
+        en: `Saves are ${pct(a.mix.saves)} of engagement, which means people come back to it when they need it. Turn the ideas people save into a carousel series or a step-by-step explainer video.`
+      }
+    });
+  }
+  if (a.perWeek < 3) {
+    r.push({
+      title: { ar: "زوّد عدد المنشورات شوية", en: "Post a little more often" },
+      body: {
+        ar: `${a.posts.length} منشور في ${a.weeks} أسبوع ≈ ${a.perWeek.toFixed(1)} في الأسبوع. جرّب توصل ٣–٤ منشورات أسبوعياً في الأيام القوية بس، من غير ما تقلّل الجودة.`,
+        en: `${a.posts.length} posts across ${a.weeks} weeks is about ${a.perWeek.toFixed(1)} per week. Aim for three to four posts a week on your strong days without dropping quality.`
+      }
+    });
+  }
+  if (worst && avg && worst.avg < avg * 0.75 && worst.posts >= 2) {
+    r.push({
+      title: { ar: `قلّل النشر يوم ${worst.label}`, en: `Post less on ${worst.label}` },
+      body: {
+        ar: `منشورات ${worst.label} جابت ${pct(worst.avg)} بس مقابل ${pct(avg)} للمتوسط. لو اليوم ده مش مهم استراتيجياً، انقله ليوم أقوى.`,
+        en: `${worst.label} posts average only ${pct(worst.avg)} against ${pct(avg)} overall. If that day is not strategic, move it to a stronger day.`
+      }
+    });
+  }
+  return r.slice(0, 6);
+}
+
+/* ---------------- render ---------------- */
+function barsHTML(items, fmtVal) {
+  const max = Math.max.apply(null, items.map(i => i.avg || 0)) || 1;
+  const bestV = Math.max.apply(null, items.map(i => i.avg || 0));
+  const worstV = Math.min.apply(null, items.filter(i => i.avg !== null).map(i => i.avg));
+  return `<div class="bars">${items.map(i => {
+    const w = i.avg ? Math.max(3, (i.avg / max) * 100) : 0;
+    const cls = i.avg === bestV ? "best" : i.avg === worstV ? "worst" : "";
+    return `<div class="bar"><div class="lbl">${esc(i.label)}</div>
+      <div class="track"><div class="fill ${cls}" style="width:${w}%"></div></div>
+      <div class="val">${i.avg === null ? "-" : fmtVal(i.avg)}</div></div>`;
+  }).join("")}</div>`;
+}
+
+function tableHTML(posts, avgER) {
+  const rows = posts.map(p => {
+    const cls = p.er === null ? "" : p.er >= avgER * 1.2 ? "good" : p.er <= avgER * 0.7 ? "bad" : "";
+    const title = p.caption ? esc(p.caption) : t("noCaption");
+    const safeLink = /^https?:\/\//i.test(p.link || "");
+    const cell = safeLink ? `<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title;
+    const dt = p.when ? `${String(p.when.d).padStart(2, "0")}/${String(p.when.m).padStart(2, "0")}/${p.when.y}` : "-";
+    const tm = p.when ? `${String(p.when.h).padStart(2, "0")}:${String(p.when.min).padStart(2, "0")}` : "-";
+    return `<tr>
+      <td class="num">${dt}</td><td class="num">${tm}</td>
+      <td><span class="pill">${esc(typeLabel(p.type))}</span></td>
+      <td><div class="cap">${cell}</div></td>
+      <td class="num">${num0(p.denom)}</td>
+      <td class="num">${num0(p.likes)}</td><td class="num">${num0(p.comments)}</td>
+      <td class="num">${num0(p.shares)}</td><td class="num">${num0(p.saves)}</td>
+      <td class="num"><span class="pill ${cls}">${pct(p.er)}</span></td></tr>`;
+  }).join("");
+  return `<div class="tblwrap"><table><thead><tr>
+    <th>${t("thDate")}</th><th>${t("thTime")}</th><th>${t("thType")}</th><th>${t("thPost")}</th>
+    <th>${t("thReach")}</th><th>${t("thLikes")}</th><th>${t("thComments")}</th>
+    <th>${t("thShares")}</th><th>${t("thSaves")}</th><th>${t("thER")}</th>
+  </tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderReport(host, a, meta) {
+  const fmtD = d => d ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}` : "-";
+  const basisTxt = a.basis === "reach" ? t("basisReach") : a.basis === "impressions" ? t("basisImpressions") : a.basis === "views" ? t("basisViews") : t("basisFollowers");
+  const recs = buildRecs(a, meta.followers);
+  const maxDay = Math.max.apply(null, a.byWeekday.map(d => d.avg || 0));
+  const html = `
+  <div class="card sec">
+    <h3 style="margin-bottom:2px">${t("secSummary")}</h3>
+    <p class="lead">${esc(meta.source)} · ${fmtD(a.from)} - ${fmtD(a.to)} · ${a.weeks} ${t("weeks")} · <span class="pill">${basisTxt}</span></p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">${t("kpiPosts")}</div><div class="v">${num0(a.posts.length)}</div><div class="d">${a.perWeek.toFixed(1)} / ${t("weeks").replace("أسابيع","أسبوع").replace("weeks","week")}</div></div>
+      <div class="kpi"><div class="k">${t("kpiAvg")}</div><div class="v">${pct(a.avgER)}</div><div class="d">${L({ ar: "الوسيط", en: "median" })} ${pct(a.medianER)}</div></div>
+      <div class="kpi"><div class="k">${t("kpiEng")}</div><div class="v">${num0(a.totals.engagement)}</div><div class="d">${L({ ar: "لايك + كومنت + شير + سيف", en: "likes + comments + shares + saves" })}</div></div>
+      ${a.avgReach ? `<div class="kpi"><div class="k">${t("kpiReach")}</div><div class="v">${num0(a.avgReach)}</div><div class="d">${L({ ar: "من إجمالي " + num0(a.totals.reach), en: "of " + num0(a.totals.reach) + " total" })}</div></div>` : ""}
+      <div class="kpi"><div class="k">${t("kpiBestDay")}</div><div class="v" style="font-size:20px">${a.bestDay ? esc(a.bestDay.label) : "-"}</div><div class="d">${a.bestDay ? pct(a.bestDay.avg) : ""}</div></div>
+      <div class="kpi"><div class="k">${t("kpiBestTime")}</div><div class="v" style="font-size:20px">${a.bestTime ? esc(a.bestTime.label) : "-"}</div><div class="d">${a.bestTime ? pct(a.bestTime.avg) : ""}</div></div>
+    </div>
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secDays")}</h3><p class="lead">${t("secDaysLead")}</p>
+    ${barsHTML(a.byWeekday, pct)}
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secTimes")}</h3><p class="lead">${t("secTimesLead")}</p>
+    ${a.byHour.length ? barsHTML(a.byHour.slice(0, 7), pct) : `<p class="lead" style="margin:0">${t("secTimesNone")}</p>`}
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secMix")}</h3><p class="lead">${t("secMixLead")}</p>
+    <div class="mix">
+      ${a.byType.map(x => `<div class="mixcard"><div class="t">${esc(x.label)}</div>
+        <div class="n">${x.posts} ${t("perPost")} · ${pct(x.share)} ${L({ ar: "من المنشورات", en: "of posts" })}</div>
+        <div class="e">${pct(x.avg)} <span>${L({ ar: "متوسط التفاعل", en: "avg engagement" })}</span></div></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secPerPost")}</h3><p class="lead">${t("secPerPostLead")}</p>
+    ${tableHTML(a.rated.slice().sort((x, y) => y.er - x.er), a.avgER)}
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secTop")}</h3>
+    ${tableHTML(a.top, a.avgER)}
+  </div>
+
+  <div class="card sec">
+    <h3>${t("secBottom")}</h3>
+    ${tableHTML(a.bottom, a.avgER)}
+  </div>
+
+  <div class="sec">
+    <h3 style="margin:0 0 4px">${t("secRecs")}</h3><p class="lead">${t("secRecsLead")}</p>
+    <div class="recs">${recs.map((r, i) => `<div class="rec"><div class="i">${i + 1}</div>
+      <div><h4>${esc(L(r.title))}</h4><p>${esc(L(r.body))}</p></div></div>`).join("")}</div>
+  </div>
+
+  <div class="card sec notes">
+    <h3>${t("secNotes")}</h3>
+    <ul>
+      <li>${t("noteDetected")}: ${Object.keys(meta.map).map(k => `${k} = "${esc(meta.map[k])}"`).join(" · ")}</li>
+      <li>${t("noteSkipped")}: ${meta.skipped ? num0(meta.skipped) : t("skippedNone")}</li>
+      <li>${t("generated")}: ${new Date().toLocaleString("en-GB")}</li>
+      <li>${t("noteDates")}: ${meta.dateOrder === "mdy" ? L({ ar: "شهر/يوم/سنة", en: "month/day/year" }) : L({ ar: "يوم/شهر/سنة", en: "day/month/year" })}</li>
+      <li>${t("noteTimed")}: ${num0(a.timedCount)} / ${num0(a.posts.length)}</li>
+      <li>${t("noteDenoms")}: ${["reach", "impressions", "views", "followers"].filter(k => a.basisCounts[k]).map(k => `${k} = ${a.basisCounts[k]}`).join(" · ") || "-"}</li>
+      <li>${t("noteBasis")}: ${basisTxt}${a.basis === "none" ? " — " + L({ ar: "مفيش وصول ولا متابعين، فالتقرير بيوري الأرقام من غير نسبة.", en: "no reach and no follower count, so the report shows counts without a rate." }) : ""}</li>
+      <li>${t("noteAssumption")}: ${L({ ar: "التواريخ والأوقات زي ما هي مكتوبة في الملف، من غير تحويل لمنطقة زمنية.", en: "Dates and times are used exactly as written in the file, with no timezone conversion." })}</li>
+    </ul>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn" id="dlBtn" type="button">${t("btnDownload")}</button>
+    <button class="btn ghost" id="printBtn" type="button">${t("btnPrint")}</button>
+    <button class="btn ghost" id="resetBtn" type="button">${t("btnReset")}</button>
+  </div>`;
+  host.innerHTML = html;
+  host.hidden = false;
+  document.getElementById("loader").style.display = "none";
+  document.getElementById("dlBtn").addEventListener("click", () => downloadReport());
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+  document.getElementById("resetBtn").addEventListener("click", () => resetApp());
+}
+
+/* ---------------- app wiring ---------------- */
+const state = { posts: [], map: null, skipped: 0, followers: null, source: "", analysis: null, dateOrder: "dmy" };
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  const ids = { appTitle: "appTitle", appSub: "appSub", dropTitle: "dropTitle", dropSub: "dropSub",
+    dropFormats: "dropFormats", folLabel: "folLabel", demoBtn: "demoBtn", hint: "hint", foot: "foot" };
+  for (const id in ids) { const el = document.getElementById(id); if (el) el.textContent = t(ids[id]); }
+  document.getElementById("langBtn").textContent = t("langBtn");
+  document.title = t("appTitle");
+  if (state.analysis) renderReport(document.getElementById("report"), state.analysis, {
+    source: state.source, followers: state.followers, map: state.map, skipped: state.skipped, dateOrder: state.dateOrder
+  });
+}
+
+function showError(msg) {
+  const el = document.getElementById("err");
+  el.textContent = msg;
+  el.classList.add("on");
+}
+
+function runOnText(text, name) {
+  document.getElementById("err").classList.remove("on");
+  let rows;
+  try {
+    const isJSON = /^\s*[\[{]/.test(text) || /\.json$/i.test(name || "");
+    rows = isJSON ? parseJSONText(text) : parseCSV(text);
+  } catch (e) {
+    showError(t("errParse")); return;
+  }
+  if (!Array.isArray(rows) || !rows.length) { showError(t("errParse")); return; }
+  const fol = parseFloat(document.getElementById("followers").value) || 0;
+  const norm = normalize(rows, fol);
+  if (norm.error === "metrics") { showError(t("errNoMetrics")); return; }
+  if (!norm.posts.length) { showError(t("errNoRows")); return; }
+  const a = analyze(norm.posts, norm.followers);
+  state.analysis = a; state.posts = norm.posts; state.map = norm.map;
+  state.skipped = norm.skipped; state.followers = norm.followers; state.source = name || "data";
+  state.dateOrder = norm.dateOrder;
+  renderReport(document.getElementById("report"), a, { source: state.source, followers: state.followers, map: norm.map, skipped: norm.skipped, dateOrder: norm.dateOrder });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => runOnText(String(reader.result || ""), file.name);
+  reader.onerror = () => showError(t("errNoFile"));
+  reader.readAsText(file, "utf-8");
+}
+
+function resetApp() {
+  state.analysis = null;
+  document.getElementById("report").hidden = true;
+  document.getElementById("report").innerHTML = "";
+  document.getElementById("loader").style.display = "";
+  document.getElementById("file").value = "";
+  document.getElementById("err").classList.remove("on");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadReport() {
+  const css = document.querySelector("style").textContent;
+  const body = document.getElementById("report").innerHTML.replace(/<div class="actions no-print">[\s\S]*?<\/div>\s*$/, "");
+  const html = `<!doctype html><html lang="${LANG}" dir="${LANG === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8">
+<title>${esc(t("appTitle"))} - ${esc(state.source)}</title><style>${css}</style></head>
+<body><div class="wrap"><header class="top"><div class="brand"><div class="logo">SP</div><div>
+<h1>${esc(t("appTitle"))}</h1><p class="sub">${esc(state.source)}</p></div></div></header>
+${body}<p class="foot">${esc(t("foot"))}</p></div></body></html>`;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `social-performance-report-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.html`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+const DEMO_CSV = "Post date,Caption,Media type,Likes,Comments,Shares,Saves,Reach,Impressions,Permalink\n2026-09-15 20:30:00,How to build a month of content in two hours,reel,808,79,139,143,12753,20021,https://www.instagram.com/p/DEMO000/\n2026-09-17 21:30:00,تجربة: غيّرنا أول ٣ ثواني في الفيديوهات,reel,548,43,68,64,10863,14253,https://www.instagram.com/p/DEMO001/\n2026-09-19 13:15:00,الكلام اللي بيبيع مش دايماً الكلام الحلو,carousel,112,8,8,25,2877,4329,https://www.instagram.com/p/DEMO002/\n2026-09-20 17:45:00,When to say no to a client,photo,102,4,2,3,2861,4558,https://www.instagram.com/p/DEMO003/\n2026-09-22 20:45:00,مش كل ترند يستاهل تتنطط له,reel,941,53,80,157,17467,26302,https://www.instagram.com/p/DEMO004/\n2026-09-24 20:30:00,سؤال: بتختاروا اسم البراند إزاي؟,reel,770,31,51,69,15862,19062,https://www.instagram.com/p/DEMO005/\n2026-09-26 11:30:00,Not every trend is worth chasing,carousel,287,20,15,52,5725,9142,https://www.instagram.com/p/DEMO006/\n2026-09-27 09:15:00,إزاي نعمل خطة محتوى شهر في ساعتين,photo,54,4,1,2,1682,2220,https://www.instagram.com/p/DEMO007/\n2026-09-29 21:45:00,الفرق بين الهوية البصرية واللوجو… في ٦٠ ثانية,reel,1768,122,195,253,22681,33989,https://www.instagram.com/p/DEMO008/\n2026-10-01 20:00:00,Client win: 3 weeks from brief to launch,reel,862,61,107,69,10930,14546,https://www.instagram.com/p/DEMO009/\n2026-10-03 13:30:00,قبل وبعد: إعادة بناء هوية مطعم صغير,carousel,93,7,7,28,2974,4072,https://www.instagram.com/p/DEMO010/\n2026-10-04 17:45:00,قبل وبعد: إعادة بناء هوية مطعم صغير,photo,47,4,0,1,1660,1989,https://www.instagram.com/p/DEMO011/\n2026-10-06 19:30:00,\"Brand identity vs a logo, in 60 seconds\",reel,805,80,110,109,15828,23934,https://www.instagram.com/p/DEMO012/\n2026-10-08 21:00:00,أهم رقم في التقرير بتاعك مش اللايكات,reel,1708,160,221,179,22104,26187,https://www.instagram.com/p/DEMO013/\n2026-10-10 12:15:00,\"كام مرة قلت \"\"السوق واخد باله\"\"؟ خد بالك من التفاصيل دي\",carousel,186,21,11,38,3802,4492,https://www.instagram.com/p/DEMO014/\n2026-10-11 17:45:00,Three ways to grow reach without ad spend,photo,150,10,3,7,4293,5890,https://www.instagram.com/p/DEMO015/\n2026-10-13 19:15:00,إمتى تقول لأ للعميل؟,reel,1082,75,89,95,21379,27794,https://www.instagram.com/p/DEMO016/\n2026-10-15 21:45:00,براند صغير، ميزانية أصغر: نبدأ منين؟,reel,1086,106,139,159,15705,19710,https://www.instagram.com/p/DEMO017/\n2026-10-17 13:30:00,Not every trend is worth chasing,carousel,185,10,17,45,4704,6999,https://www.instagram.com/p/DEMO018/\n2026-10-18 17:00:00,من غير ما تصرف: ٣ طرق تزوّد الوصول,photo,39,2,0,1,1940,2701,https://www.instagram.com/p/DEMO019/\n2026-10-20 20:15:00,تجربة: غيّرنا أول ٣ ثواني في الفيديوهات,reel,1004,65,72,144,15668,19920,https://www.instagram.com/p/DEMO020/\n2026-10-22 20:30:00,Five things that quietly kill your content,reel,613,65,73,56,12600,18176,https://www.instagram.com/p/DEMO021/\n2026-10-24 13:15:00,مش كل ترند يستاهل تتنطط له,carousel,173,13,15,49,4162,5451,https://www.instagram.com/p/DEMO022/\n2026-10-25 09:30:00,مش كل ترند يستاهل تتنطط له,photo,43,2,0,1,2008,2317,https://www.instagram.com/p/DEMO023/\n2026-10-27 19:30:00,Three ways to grow reach without ad spend,reel,1009,71,103,90,18144,28591,https://www.instagram.com/p/DEMO024/\n2026-10-29 19:15:00,مش كل ترند يستاهل تتنطط له,reel,1347,53,187,178,24725,35367,https://www.instagram.com/p/DEMO025/\n2026-10-31 11:45:00,أهم رقم في التقرير بتاعك مش اللايكات,carousel,232,15,15,65,6552,9856,https://www.instagram.com/p/DEMO026/\n2026-11-01 17:00:00,Three ways to grow reach without ad spend,photo,59,4,0,2,2525,2911,https://www.instagram.com/p/DEMO027/\n2026-11-03 21:00:00,الستوري اللي جاب لنا ٢٠ عميل في أسبوع,reel,1105,49,79,99,22526,30909,https://www.instagram.com/p/DEMO028/\n2026-11-05 20:00:00,أهم رقم في التقرير بتاعك مش اللايكات,reel,692,69,102,92,9232,10856,https://www.instagram.com/p/DEMO029/\n2026-11-07 11:15:00,The story that brought 20 leads in one week,carousel,150,10,9,38,3233,4060,https://www.instagram.com/p/DEMO030/\n2026-11-08 09:45:00,قبل وبعد: إعادة بناء هوية مطعم صغير,photo,57,5,1,3,2801,3246,https://www.instagram.com/p/DEMO031/\n2026-11-10 19:30:00,٣ حاجات بنعملها قبل ما نطلق أي براند جديد,reel,845,76,73,116,13437,20174,https://www.instagram.com/p/DEMO032/\n2026-11-12 21:30:00,Three things we do before launching any brand,reel,1721,167,228,179,23008,33506,https://www.instagram.com/p/DEMO033/\n2026-11-14 11:15:00,براند صغير، ميزانية أصغر: نبدأ منين؟,carousel,152,7,11,34,3455,4572,https://www.instagram.com/p/DEMO034/\n2026-11-15 17:00:00,تجربة: غيّرنا أول ٣ ثواني في الفيديوهات,photo,116,4,3,2,3170,4748,https://www.instagram.com/p/DEMO035/\n2026-11-17 20:30:00,Three things we do before launching any brand,reel,1074,89,88,180,13836,18019,https://www.instagram.com/p/DEMO036/\n2026-11-19 20:00:00,مش كل ترند يستاهل تتنطط له,reel,714,62,95,133,14395,18478,https://www.instagram.com/p/DEMO037/\n2026-11-21 13:30:00,من غير ما تصرف: ٣ طرق تزوّد الوصول,carousel,198,13,12,72,4469,6115,https://www.instagram.com/p/DEMO038/\n2026-11-22 09:00:00,The most important number is not likes,photo,74,6,1,2,3136,3881,https://www.instagram.com/p/DEMO039/\n";
+
+function boot() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("lang") === "en") LANG = "en";
+  if (params.get("lang") === "ar") LANG = "ar";
+  const drop = document.getElementById("drop");
+  const input = document.getElementById("file");
+  drop.addEventListener("click", () => input.click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") input.click(); });
+  input.addEventListener("change", () => handleFile(input.files[0]));
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hot"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hot"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  document.getElementById("demoBtn").addEventListener("click", () => runOnText(DEMO_CSV, "sample-instagram.csv"));
+  document.getElementById("langBtn").addEventListener("click", () => { LANG = LANG === "ar" ? "en" : "ar"; applyLang(); });
+  applyLang();
+
+  if (params.get("embed") === "demo" || params.get("demo") === "1") {
+    runOnText(DEMO_CSV, "sample-instagram.csv");
+    if (params.get("embed") === "demo") {
+      document.querySelectorAll("header.top, .foot, script, #loader, .actions").forEach(el => el.remove());
+      document.getElementById("report").classList.remove("report");
+    }
+  }
+}
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
